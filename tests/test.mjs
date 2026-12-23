@@ -1,9 +1,10 @@
 import a from 'node:assert';
 import { parse, localDecide } from '../parse.js';
 import { POOL } from '../pool.js';
+import { tart, puan, yeniIhlal, oran, bit } from '../yasalar.js';
 import { decide } from '../api/decide.js';
 const all = Object.keys(POOL), top = (o) => Object.entries(o).sort((x, y) => y[1] - x[1])[0][0];
-a.equal(all.length, 12);
+a.equal(all.length, 10);
 a.equal(parse('başlığı Samsung yap').metin, 'Samsung');
 a.equal(parse('butonda Gönder yazsın').metin, 'Gönder');
 a.equal(parse('butonu yeşil yap').renk, 'yeşil');
@@ -29,13 +30,28 @@ a.equal(parse('başlığı daha büyük yap').metin, undefined);
 a.equal(top(localDecide('en tepeye gezinme çubuğu koy', [], all).component), 'menu');
 a.equal(top(localDecide('satışların yüzde payını göster', [], all).component), 'pasta');
 for (const t of ['buton rengi mavi olsun', 'buton köşesi yuvarlak olsun', 'kart zemini sarı olsun', 'buton daha büyük olsun']) a.equal(parse(t).metin, undefined, t);
-a.equal(top(localDecide('ödeme formu ekle', [], all).component), 'odeme');
-a.equal(top(localDecide('fiyat kartı ekle', [], all).component), 'fiyat');
-a.equal(parse('fiyat kartında fiyatı 250 TL yap').metin, '250 TL');
-a.equal(parse('ödeme formunda tutarı 250 TL yap').metin, '250 TL');
 a.equal(parse('menüde Mavi Fincan yaz').metin, 'Mavi Fincan');
 a.equal(parse('başlığın metnini Samsun olarak güncelle').metin, 'Samsun');
 a.equal(parse('başlığı italik yap').yok, 'italik');
 a.equal(parse('başlığı italik yap').metin, undefined);
 a.equal(top(localDecide('butonun ismini Gönder yap', [], all).action), 'degistir');
+// yasa katmanı
+const mk = (type, props) => ({ id: type, type, props: { ...structuredClone(POOL[type].props), ...props } });
+const n = (k) => Array.from({ length: k }, (_, i) => 'M' + i);
+a.equal(tart([mk('menu', { maddeler: n(6) })]).length, 0);
+a.equal(tart([mk('menu', { maddeler: n(7) })])[0].yasa, 'hick');
+a.equal(tart([mk('menu', { maddeler: n(7), gruplama: 'açık' })]).length, 0);
+a.equal(tart([mk('liste', { maddeler: n(8) })])[0].yasa, 'miller');
+a.equal(tart([mk('buton', { boyut: 'küçük' })])[0].yasa, 'fitts');
+a.equal(tart([mk('baslik', { renk: 'sarı' })])[0].yasa, 'kontrast');
+a.equal(tart([mk('baslik', { renk: 'lacivert' })]).length, 0);
+a.equal(tart(all.map((t) => mk(t, {}))).length, 0); // varsayılan bileşenler dengede
+a.ok(Math.abs(oran('#000000', '#ffffff') - 21) < 0.01); a.equal(bit(7), 3);
+a.equal(puan([]), 100); a.equal(puan(n(9)), 0);
+const kotu = [mk('buton', { boyut: 'küçük' })];
+a.equal(yeniIhlal(kotu, [...kotu, mk('baslik', {})]).length, 0); // eski ihlal yeniden sorulmaz
+for (const x of tart([mk('menu', { maddeler: n(9) }), mk('liste', { maddeler: n(9) }), mk('buton', { boyut: 'küçük' }), mk('baslik', { renk: 'sarı' })])) for (const k of Object.keys(x.cozum.props)) a.ok(k in POOL[x.id].props); // çözümler yalnızca tanımlı özellik kullanır
+a.deepEqual(parse('menüye Mağaza ekle').maddeEkle, ['Mağaza']);
+a.deepEqual(parse('listeye Süt, Ekmek ekle').maddeEkle, ['Süt', 'Ekmek']);
+a.equal(top(localDecide('menüye Tablo ekle', [], all).component), 'menu');
 console.log('testler geçti');
