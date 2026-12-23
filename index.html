@@ -1,0 +1,62 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Niyet Tuvali</title>
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<style>
+:root{--ink:#17212b;--mute:#66727f;--line:#dfe3e8;--bg:#f3f4f6;--ac:#0f6b5c;--soft:#e7f2ef}
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 12px}button:hover{border-color:var(--ac)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:700}
+header h1{font-size:16px;font-weight:650;margin:0}header small{display:block;color:var(--mute);font-weight:400;font-size:12px}header .sp{margin-left:auto}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--soft);color:var(--ac);font-weight:600}
+#export{background:var(--ac);border-color:var(--ac);color:#fff}
+.layout{flex:1;min-height:0;display:grid;grid-template-columns:250px minmax(0,1fr) 300px}
+aside{background:#fff;overflow:auto;padding:16px;border-right:1px solid var(--line)}aside.right{border:0;border-left:1px solid var(--line)}
+aside h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+#pool label{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;cursor:pointer}
+#pool .ic{width:30px;height:30px;border-radius:7px;background:var(--soft);color:var(--ac);display:grid;place-items:center;font-weight:700}
+#pool b{display:block;font-weight:600}#pool small{display:block;color:var(--mute);font-size:11px}#pool input{accent-color:var(--ac)}
+.work{display:flex;flex-direction:column;min-height:0}
+.stage{flex:1;overflow:auto;padding:22px}
+.frame{max-width:920px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px #17212b14;overflow:hidden;transition:max-width .2s}
+.frame.mobile{max-width:390px}
+.chrome{display:flex;gap:6px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);background:#fafbfc;color:var(--mute);font-size:12px}
+.chrome i{width:9px;height:9px;border-radius:50%;background:#cfd5dc}.chrome span{margin-left:10px}
+#canvas{min-height:52vh}.empty{color:var(--mute);text-align:center;padding:90px 24px}
+.block{position:relative;padding:14px 24px;cursor:pointer;outline:2px solid transparent;outline-offset:-2px}.block:hover{outline-color:#b9d8d1}.block.sel{outline-color:var(--ac)}
+.block.sel::after{content:attr(data-name);position:absolute;top:0;right:0;background:var(--ac);color:#fff;font:600 11px "Segoe UI",sans-serif;padding:2px 8px;border-radius:0 0 0 8px}
+.block h2,.block h3,.block p{margin:4px 0}.block .card{margin:0}.block table{margin:0}
+.img{background:#eef0f3;min-height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--mute)}.img img{max-width:100%}
+.pie{width:170px;height:170px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:18px}.legend{display:inline-block;vertical-align:middle;padding:0;list-style:none}
+/* tuvaldeki site tasarımı */
+#canvas .block{padding:22px 40px}#canvas .block[data-type=menu]{padding:10px 40px;border-bottom:1px solid #eceef1}#canvas .navbar{border:0!important}#canvas .nav-link{color:var(--ink)!important;font-weight:500}#canvas .navbar-brand{font-weight:700;font-size:21px;letter-spacing:-.02em}
+#canvas [data-type=baslik]{padding-top:52px;padding-bottom:14px}#canvas [data-type=baslik] h2{font-size:44px;font-weight:750;letter-spacing:-.03em;line-height:1.1}
+#canvas [data-type=metin] p{font-size:17px;color:#4b5663;line-height:1.65}#canvas [data-type=buton] .btn{font-weight:600;padding:11px 26px}
+#canvas .card{box-shadow:0 8px 24px #17212b0f;border-color:#e3e7eb}#canvas [data-type=kart] .card-body{padding:24px}
+#canvas [data-type=alt]{background:#17212b;color:#cdd5dd;text-align:center;font-size:14px}
+.price{max-width:330px;margin:0 auto!important;text-align:left}.price .card-body,.pay .card-body{padding:26px}.price h5{color:var(--mute)}.amount{font-size:36px;font-weight:750;letter-spacing:-.02em;margin:6px 0 14px}
+.checks{list-style:none;padding:0;margin:0 0 18px}.checks li{padding:8px 0;border-top:1px solid #eef0f3}.checks li::before{content:"✓";color:var(--ac);font-weight:700;margin-right:10px}
+.pay{max-width:440px;margin:0 auto!important;text-align:left}.payhead,.paytotal{display:flex;justify-content:space-between;align-items:center}.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.paygrid label{font-size:13px;color:var(--mute)}.paygrid .wide{grid-column:1/-1}.paytotal{border-top:1px solid var(--line);padding:14px 0;font-size:17px}.pay small{display:block;text-align:center;color:var(--mute);margin-top:10px}
+.frame.mobile #canvas .block{padding-left:18px;padding-right:18px}.frame.mobile #canvas [data-type=baslik] h2{font-size:30px}
+.dock{padding:10px 22px 16px}.dock>div{max-width:920px;margin:0 auto}
+#msg{margin:0 0 8px;min-height:20px;color:var(--mute)}#msg button{margin:2px;padding:3px 10px}
+#chips{display:flex;gap:6px;overflow:auto;margin-bottom:8px}#chips button{white-space:nowrap;border-radius:99px;padding:4px 12px;font-size:13px}
+#f{display:flex;gap:8px;background:#fff;border:1px solid #c8cfd7;border-radius:12px;padding:6px;box-shadow:0 6px 18px #17212b12}
+#q{flex:1;min-width:0;border:0;padding:8px 10px;font:inherit;font-size:15px;outline:0}#f:focus-within{border-color:var(--ac)}#f button{background:var(--ac);border-color:var(--ac);color:#fff;padding:8px 20px}
+#decision p{margin:0 0 10px;color:var(--mute)}#decision b{display:block;margin:12px 0 4px}
+.pct{display:flex;justify-content:space-between}.bar{height:6px;border-radius:9px;background:var(--soft);margin:2px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+#props p{color:var(--mute);margin:0}#props dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 10px}#props dt{color:var(--mute)}#props dd{margin:0;text-align:right;overflow-wrap:anywhere}#props button{margin:0 4px 4px 0;padding:3px 10px;font-size:12px}
+#log{list-style:none;padding:0;margin:0}#log li{padding:8px 0;border-top:1px solid var(--line)}#log small{display:block;color:var(--mute)}
+@media(max-width:900px){body{height:auto}.layout{display:flex;flex-direction:column}.work{order:-1}aside{border:0;border-top:1px solid var(--line)}aside.right{border-left:0}header{flex-wrap:wrap}header .sp{display:none}}
+</style></head><body>
+<header><div class="logo">N</div><h1>Niyet Tuvali<small>Onaylı bileşenlerden, karar modeliyle</small></h1><span class="sp"></span>
+<div class="seg" role="group" aria-label="Görünüm"><button id="desk" aria-pressed="true">Masaüstü</button><button id="mob" aria-pressed="false">Mobil</button></div>
+<button id="demo">Demoyu oynat</button><button id="undo">Geri al</button><button id="clear">Tuvali temizle</button><button id="export">JSON indir</button></header>
+<div class="layout">
+<aside><h2>Onaylı kütüphane</h2><div id="pool"></div></aside>
+<div class="work"><main class="stage"><div class="frame" id="frame"><div class="chrome"><i></i><i></i><i></i><span id="count">Boş sayfa</span></div><div id="canvas" aria-label="Tuval"></div></div></main>
+<div class="dock"><div><p id="msg" aria-live="polite">Her niyet tek bir bileşen ekler ya da değiştirir.</p><div id="chips"></div>
+<form id="f"><input id="q" maxlength="300" placeholder="Niyetini yaz: başlığı Samsung yap" autocomplete="off" aria-label="Niyet"><button>Uygula</button></form></div></div></div>
+<aside class="right"><h2>Seçili bileşen</h2><div id="props"></div><h2 style="margin-top:22px">Karar</h2><div id="decision"><p>İlk niyetini yazınca seçim ve olasılıklar burada görünür.</p></div><h2 style="margin-top:22px">Niyet geçmişi</h2><ol id="log"></ol></aside>
+</div>
+<script type="module" src="app.js"></script></body></html>
