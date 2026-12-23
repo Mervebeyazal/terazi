@@ -1,30 +1,39 @@
-# Niyet Tuvali — Niyetle Bileşen Seçen MVP
+# Terazi — Niyetini tartan sayfa kurucu
 
 MYAZ381 Deneyim Mühendisliği · Ödev 8 · Merve Zeynep Beyazal (251478115)
 
-Boş tuvalde her niyet, onaylı havuzdan tek bir bileşeni ekler ya da tek bir bileşeni değiştirir. Bileşen, metin veya kod üretilmez.
+Boş tuvalde her niyet, onaylı havuzdan tek bir bileşen ekler ya da tek bir bileşeni değiştirir. Terazi'nin farkı: niyeti uygulamadan önce UX yasalarıyla tartar. Sayfa zarar görecekse itiraz eder, onaylı bir ayarla çözüm önerir ve kararı kullanıcıya bırakır.
+
+**Niyet → karar → tartma → aksiyon.** Bileşen, metin veya kod üretilmez.
+
+## Yasalar (`yasalar.js`)
+| Yasa | Ne ölçülür | İtiraz | Öneri |
+|---|---|---|---|
+| Hick | Menüdeki seçenek ve sayfadaki buton sayısı | 6'dan çok menü maddesi, 2'den çok buton | Fazlasını "Diğer" altında grupla |
+| Fitts | Butonun yüksekliği | 44 px'in altı | Orta boy yap |
+| Miller | Tek blok hâlindeki liste | 7'den çok madde | Dörderli gruplara böl |
+| Kontrast | Yazı ve zemin kontrastı (WCAG) | Metinde 4,5:1, büyük başlıkta 3:1 altı | Okunaklı onaylı renk |
+
+Karar yükü, eşit olasılıklı seçenekler varsayımıyla log2(n+1) olarak gösterilir. Hick ve Miller eşikleri bu projenin tasarım kararıdır; "7±2" menüler için bir üst sınır değildir. UX puanı da projeye özeldir: 100 eksi uyarı başına 20.
 
 ## Nasıl çalışır
-1. **Karar:** `api/decide.js`, niyeti TypeSafe Jev (System One) karar modeline sorar: hangi bileşen, hangi işlem. Yanıt yalnızca tanımlı seçeneklerden ve olasılıklardan oluşur.
+1. **Karar:** `api/decide.js`, niyeti TypeSafe Jev (System One) karar modeline sorar: hangi bileşen, hangi işlem, hangi ayar. Yanıt yalnızca kapalı listelerden ve olasılıklardan oluşur.
 2. **Yedek:** Anahtar yoksa ya da servis yanıt vermezse yerel kural motoru çalışır. Ekranda hangi motorun karar verdiği yazar.
-3. **Değerler:** Yazı, renk ve veri kullanıcının cümlesinden kurallarla alınır (`parse.js`).
-4. **Ayar:** Renk, hizalama ve köşe biçimi de karar modeline kapalı liste olarak sorulur.
-5. **Havuz:** Bootstrap 5 (MIT) tabanlı 12 bileşen (pasta grafik CSS ile eklenmiştir), her birinde yalnızca tanımlı özellikler (`pool.js`). Panelden bileşen açılıp kapatılabilir.
-6. **Belirsizlik:** Emin değilse tahmin etmez, kullanıcıya sorar. Olmayan özelliği uygulamaz. Tuvalde olmayan bir bileşen değiştirilmek istenirse "Ekleyeyim mi?" diye sorar.
+3. **Değerler:** Yazı, renk ve veri kullanıcının cümlesinden alınır (`parse.js`).
+4. **Tartma:** Niyet önce kopya üzerinde denenir. Yeni bir uyarı doğuyorsa sorulur; aynı girdi her zaman aynı sonucu verir.
+5. **Havuz:** Bootstrap 5 (MIT) tabanlı 10 bileşen (pasta grafik ve görsel alanı CSS ile eklendi), yalnızca tanımlı özellikler (`pool.js`).
+6. **Belirsizlik:** Emin değilse tahmin etmez, sorar. Tanımlı olmayan özelliği uygulamaz. Tuvalde olmayan bileşen için "Ekleyeyim mi?" der.
 
 ## Örnek akış
-`başlık ekle` → `başlığı Samsung yap` → `buton ekle` → `butonda Menüyü incele yazsın` → `butonu yeşil yap` → `pasta grafik ekle: kadın 12, erkek 8` → `video ekle` (listede yok)
+`üst menü ekle: Ana sayfa, Program, Ekip, Galeri, Blog, İletişim` → `menüye Mağaza ekle` (Hick) → `başlık ekle` → `başlığı sarı yap` (Kontrast) → `buton ekle` → `butonu küçük yap` (Fitts) → `başlığı italik yap` (özellik yok) → `video ekle` (listede yok)
 
 ## Çalıştırma
 - Test: `npm test`
 - Yayın: depoyu Vercel'e aktar, ortam değişkenine `TYPESAFE_API_KEY` ekle. Anahtarı depoya koyma.
 - Yerelde: `vercel dev` ya da herhangi bir statik sunucu (statik sunucuda yerel motor çalışır).
 
-## Ödeme formu
-Yalnızca görsel bir demodur: alanlar kapalıdır, kart bilgisi alınmaz, ödeme yapılmaz.
-
 ## Sınırlar
-Jev çağrısı bu projede yalnızca sahte yanıtla test edildi. Değer ayrıştırma belirli cümle kalıplarını anlar. Kullanıcı testi yapılmadı.
+Jev çağrısı bu projede yalnızca sahte yanıtla test edildi. Değer ayrıştırma belirli cümle kalıplarını anlar. Fitts denetimi yalnızca hedef yüksekliğine bakar, uzaklığı ölçmez. Kullanıcı testi yapılmadı.
 
 ## Yapay zekâ beyanı
 Tasarım, kod, testler ve bu README Claude (Anthropic) tarafından hazırlandı.

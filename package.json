@@ -1,1 +1,1 @@
-{"type":"module","private":true,"scripts":{"test":"node tests/test.mjs"}}
+{"name":"terazi","type":"module","private":true,"scripts":{"test":"node tests/test.mjs"}}

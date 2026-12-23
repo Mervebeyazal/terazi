@@ -6,7 +6,6 @@ const has = (t, k) => (' ' + t.replace(/[^a-z0-9çğıöşü]+/g, ' ') + ' ').in
 const SKIP = /^(bir|tane|adet|ilk|ikinci|üçüncü|son|bu|şu|o|metni(ni)?|yazı(sı)?(nı)?|adı(nı)?|ismi(ni)?|isim|olarak|diye|ekle|ekleyelim|koy|sil|kaldır|yap|yaz|yazsın|olsun|değiştir|rengi(ni)?|renk|lütfen)$/;
 
 export function parse(intent) {
-  intent = intent.replace(/(fiyat|ödeme) (kart|form)[a-zçğıöşü]*/gi, '$1');
   const t = low(intent), head = t.split(':')[0], out = {};
   const color = Object.keys(COLORS).find((c) => has(head, c));
   if (color) { out[/zemin|arka ?plan/.test(head) ? 'zemin' : 'renk'] = color; }
@@ -48,6 +47,9 @@ export function parse(intent) {
       else if (v && !COLORS[lv] && !/^(daha )?(büyük|küçük|ufak|kocaman|orta boy)$/.test(lv) && !/^(yuvarlak|yuvarlak köşeli|kare|keskin|ortaya|sağa|sola|ortala)$/.test(lv)) out.metin = v;
     }
   }
+  const ek = intent.match(/(?:menüye|listeye)\s+(.+?)\s+ekle(?:yelim)?$/i) ?? intent.match(/(?:menüye|listeye)\s+(?:madde\s+)?ekle\s*:\s*(.+)$/i);
+  if (ek) { out.maddeEkle = ek[1].split(',').map((x) => x.trim()).filter(Boolean); delete out.metin; delete out.maddeler; delete out.veri; }
+  if (/grupla/.test(head)) out.gruplama = /kaldır|kapat|çöz/.test(head) ? 'kapalı' : 'açık';
   if (out.metin && /açıklama/.test(head) && /kart/.test(head)) { out.aciklama = out.metin; delete out.metin; }
   return out;
 }
@@ -56,18 +58,17 @@ export function parse(intent) {
 export function localDecide(intent, canvas, enabled) {
   const v = parse(intent);
   let t = low(intent).split(':')[0].replace(/["“'‘][^"”'’]*["”'’]/g, ' ');
+  if (v.maddeEkle) t = t.replace(low(v.maddeEkle.join(', ')), ' ');
   if (v.metin) t = t.replace(low(v.metin), ' '); // yazılacak metin bileşen adı sayılmaz
   const scores = {};
   for (const id of enabled) scores[id] = POOL[id].k.reduce((s, k) => s + (has(t, k) ? k.length : 0), 0);
   if (scores.metin && Object.entries(scores).some(([id, s]) => id !== 'metin' && s)) scores.metin = 0; // "kartın metni" -> kart
-  if (scores.kart && (scores.fiyat || scores.odeme)) scores.kart = 0;
-  if (scores.fiyat && scores.odeme) scores.fiyat = 0;
   if (scores.liste && scores.pasta) scores.liste = 0;
   const total = Object.values(scores).reduce((a, b) => a + b, 0);
   const component = total ? Object.fromEntries(Object.entries(scores).map(([k, s]) => [k, s / total])) : { YOK: 1 };
   let action = 'degistir';
   if (/(^| )(ekle|koy|ekleyelim)/.test(t)) action = 'ekle';
-  else if (/(^| )(sil|kaldır|çıkar)/.test(t)) action = 'sil';
+  else if (/(^| )(sil|kaldır|çıkar)/.test(t) && !v.gruplama) action = 'sil';
   else if (/yukarı|üste taşı|başa al/.test(t)) action = 'yukari';
   else if (/aşağı|alta taşı|sona al/.test(t)) action = 'asagi';
   else if (/göster/.test(t) || (!canvas.length && total && !/(^| )(yap|yaz|yazsın|olsun|değiştir|güncelle)/.test(t))) action = 'ekle';
