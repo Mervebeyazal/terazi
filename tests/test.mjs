@@ -2,6 +2,9 @@ import a from 'node:assert';
 import { parse, localDecide } from '../parse.js';
 import { POOL } from '../pool.js';
 import { tart, puan, yeniIhlal, oran, bit } from '../yasalar.js';
+import { TEMALAR } from '../pool.js';
+import { sira, ozet } from '../deney.js';
+import { coz } from '../yasalar.js';
 import { decide } from '../api/decide.js';
 const all = Object.keys(POOL), top = (o) => Object.entries(o).sort((x, y) => y[1] - x[1])[0][0];
 a.equal(all.length, 10);
@@ -24,7 +27,7 @@ a.equal(parse('alt bilgiyi Samsun 2026 yap').metin, 'Samsun 2026');
 const sent = [];
 const r = await decide({ intent: 'butonun hatları yumuşak olsun', enabled: all, canvas: [] }, { env: { TYPESAFE_API_KEY: 'x' }, fetchImpl: async (_u, o) => { sent.push(JSON.parse(o.body)); return { ok: true, json: async () => ({ answers: { component: { choice: 'buton', probabilities: { buton: 1 } }, action: { choice: 'degistir', probabilities: { degistir: 1 } }, kose: { choice: 'yuvarlak', probabilities: { yuvarlak: 0.9, YOK: 0.1 } } } }) }; } });
 a.equal(r.body.settings.kose.yuvarlak, 0.9);
-a.deepEqual(Object.keys(sent[0].questions), ['component', 'action', 'renk', 'hizalama', 'boyut', 'kose']);
+a.deepEqual(Object.keys(sent[0].questions), ['component', 'action', 'tema', 'renk', 'hizalama', 'boyut', 'kose']);
 a.equal(parse('başlığı daha büyük yap').boyut, 'büyük');
 a.equal(parse('başlığı daha büyük yap').metin, undefined);
 a.equal(top(localDecide('en tepeye gezinme çubuğu koy', [], all).component), 'menu');
@@ -45,7 +48,7 @@ a.equal(tart([mk('liste', { maddeler: n(8) })])[0].yasa, 'miller');
 a.equal(tart([mk('buton', { boyut: 'küçük' })])[0].yasa, 'fitts');
 a.equal(tart([mk('baslik', { renk: 'sarı' })])[0].yasa, 'kontrast');
 a.equal(tart([mk('baslik', { renk: 'lacivert' })]).length, 0);
-a.equal(tart(all.map((t) => mk(t, {}))).length, 0); // varsayılan bileşenler dengede
+for (const t of Object.keys(TEMALAR)) { a.equal(tart(all.map((x) => mk(x, {})), t).length, 0, t); a.ok(Math.max(oran('#ffffff', TEMALAR[t].ac), oran('#111111', TEMALAR[t].ac)) >= 4.5, t); } // her temada varsayılanlar dengede
 a.ok(Math.abs(oran('#000000', '#ffffff') - 21) < 0.01); a.equal(bit(7), 3);
 a.equal(puan([]), 100); a.equal(puan(n(9)), 0);
 const kotu = [mk('buton', { boyut: 'küçük' })];
@@ -54,4 +57,11 @@ for (const x of tart([mk('menu', { maddeler: n(9) }), mk('liste', { maddeler: n(
 a.deepEqual(parse('menüye Mağaza ekle').maddeEkle, ['Mağaza']);
 a.deepEqual(parse('listeye Süt, Ekmek ekle').maddeEkle, ['Süt', 'Ekmek']);
 a.equal(top(localDecide('menüye Tablo ekle', [], all).component), 'menu');
+a.equal(parse('temayı gece yap').tema, 'gece'); a.equal(parse('sayfayı sıcak yap').tema, 'sicak'); a.equal(parse('başlığı siyah yap').tema, undefined);
+const siyah = [mk('baslik', { renk: 'siyah' })]; a.equal(yeniIhlal(siyah, siyah, 'sade', 'gece')[0].yasa, 'kontrast'); // tema değişimi de tartılır
+a.equal(tart(coz(siyah, tart(siyah, 'gece')), 'gece').length, 0);
+const ters = [mk('baslik', {}), mk('menu', {}), mk('alt', {}), mk('metin', {})]; a.deepEqual(tart(ters).map((x) => x.yasa), ['jakob', 'jakob']);
+a.deepEqual(coz(ters, tart(ters)).map((c) => c.type), ['menu', 'baslik', 'metin', 'alt']); a.equal(ters[0].type, 'baslik');
+const pl = sira(); a.equal(pl.length, 14); a.equal(pl.slice(2).filter((x) => x === 'a').length, 6);
+const ol = (x, y) => ozet(pl.map((k) => ({ kosul: k, ms: k === 'a' ? x : y, hata: 0 }))); a.equal(ol(800, 600).fark, 25); a.match(ol(600, 800).yorum, /kendi isteğin/); a.match(ol(600, 600).yorum, /fark çıkmadı/);
 console.log('testler geçti');
