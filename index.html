@@ -22,28 +22,16 @@ aside h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(
 .frame.mobile{max-width:390px}
 .chrome{display:flex;gap:6px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);background:#fafbfc;color:var(--mute);font-size:12px}
 .chrome i{width:9px;height:9px;border-radius:50%;background:#cfd5dc}.chrome span{margin-left:10px}
-#canvas{min-height:52vh}.empty{color:var(--mute);text-align:center;padding:90px 24px}
+.empty{color:var(--mute);text-align:center;padding:90px 24px}
 .block{position:relative;padding:14px 24px;cursor:pointer;outline:2px solid transparent;outline-offset:-2px}.block:hover{outline-color:#b9d8d1}.block.sel{outline-color:var(--ac)}
 .block.sel::after{content:attr(data-name);position:absolute;top:0;right:0;background:var(--ac);color:#fff;font:600 11px "Segoe UI",sans-serif;padding:2px 8px;border-radius:0 0 0 8px}
-.block h2,.block h3,.block p{margin:4px 0}.block .card{margin:0}.block table{margin:0}
-.img{background:#eef0f3;min-height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--mute)}.img img{max-width:100%}
-.pie{width:170px;height:170px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:18px}.legend{display:inline-block;vertical-align:middle;padding:0;list-style:none}
 header h1{font-size:21px;letter-spacing:-.02em}
 .scale{display:flex;align-items:center;gap:10px;margin-bottom:10px}.scale svg{width:150px;flex:none}.scale .st{stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round}.scale .th{stroke:var(--mute);fill:none}.scale .pan{fill:var(--brass)}.scale circle{fill:var(--ink)}
 #beam{transform-origin:100px 22px;transition:transform .5s cubic-bezier(.3,1.5,.6,1)}.scale strong{display:block;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}.scale span{color:var(--mute);font-size:12px}
 #laws{list-style:none;padding:0;margin:0 0 22px;border-top:1px solid var(--line)}#laws li{display:grid;grid-template-columns:70px 1fr auto;gap:2px 8px;padding:9px 0;border-bottom:1px solid var(--line)}#laws span{color:var(--mute)}#laws em{font-style:normal;color:var(--ac)}#laws .bad em{color:var(--bad);font-weight:600}#laws p,#laws button{grid-column:1/-1;margin:4px 0 0;font-size:13px}#laws button{justify-self:start;padding:4px 10px}
 #objection{background:#fff;border:1px solid var(--brass);border-left-width:6px;border-radius:10px;padding:14px 16px;margin-bottom:10px;box-shadow:0 10px 26px #14212b1f}#objection .who{font-weight:650;color:#7d5715}#objection p{margin:5px 0;font-size:15px}#objection .effect{color:var(--mute);font-variant-numeric:tabular-nums}#objection .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#objection .main{background:var(--ac);border-color:var(--ac);color:#fff}
 .block.warn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brass)}
-.groups{display:grid;gap:14px}.groups .list-group{margin:0}.more details{position:relative}.more summary{cursor:pointer}.more ul{list-style:none;margin:0;padding:8px 14px;background:#fff;border:1px solid var(--line);border-radius:8px;position:absolute;right:0;z-index:2;min-width:140px}
-#canvas .btn.btn{min-height:48px}#canvas [data-type] .btn.btn-sm{min-height:0;height:31px;padding:0 14px;font-size:14px;line-height:29px}#canvas .btn.btn-lg{min-height:56px}
 @media(prefers-reduced-motion:reduce){#beam{transition:none}}
-/* tuvaldeki site tasarımı */
-#canvas .block{padding:22px 40px}#canvas .block[data-type=menu]{padding:10px 40px;border-bottom:1px solid #eceef1}#canvas .navbar{border:0!important}#canvas .nav-link{color:var(--ink)!important;font-weight:500}#canvas .navbar-brand{font-weight:700;font-size:21px;letter-spacing:-.02em}
-#canvas [data-type=baslik]{padding-top:52px;padding-bottom:14px}#canvas [data-type=baslik] h2{font-size:44px;font-weight:750;letter-spacing:-.03em;line-height:1.1}
-#canvas [data-type=metin] p{font-size:17px;color:#4b5663;line-height:1.65}#canvas [data-type=buton] .btn{font-weight:600;padding:11px 26px}
-#canvas .card{box-shadow:0 8px 24px #17212b0f;border-color:#e3e7eb}#canvas [data-type=kart] .card-body{padding:24px}
-#canvas [data-type=alt]{background:#17212b;color:#cdd5dd;text-align:center;font-size:14px}
-.frame.mobile #canvas .block{padding-left:18px;padding-right:18px}.frame.mobile #canvas [data-type=baslik] h2{font-size:30px}
 .dock{padding:10px 22px 16px}.dock>div{max-width:920px;margin:0 auto}
 #msg{margin:0 0 8px;min-height:20px;color:var(--mute)}#msg button{margin:2px;padding:3px 10px}
 #chips{display:flex;gap:6px;overflow:auto;margin-bottom:8px}#chips button{white-space:nowrap;border-radius:99px;padding:4px 12px;font-size:13px}
@@ -54,15 +42,44 @@ header h1{font-size:21px;letter-spacing:-.02em}
 #props p{color:var(--mute);margin:0}#props dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 10px}#props dt{color:var(--mute)}#props dd{margin:0;text-align:right;overflow-wrap:anywhere}#props button{margin:0 4px 4px 0;padding:3px 10px;font-size:12px}
 #log{list-style:none;padding:0;margin:0}#log li{padding:8px 0;border-top:1px solid var(--line)}#log small{display:block;color:var(--mute)}
 @media(max-width:900px){body{height:auto}.layout{display:flex;flex-direction:column}.work{order:-1}aside{border:0;border-top:1px solid var(--line)}aside.right{border-left:0}header{flex-wrap:wrap}header .sp{display:none}}
+#canvas{min-height:52vh;align-content:start}.empty{grid-column:1/-1}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.side{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}.side>button{margin-top:auto}.side .pct span{color:var(--mute)}
+.mini{zoom:.5;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-height:260px}.page.mini .block{padding:22px 30px}.order{margin:0;padding-left:22px;font-size:13px}.order .hit{font-weight:700;color:var(--bad)}.side+.side .order .hit{color:var(--ac)}
+#rules label{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;font-size:13px}#rules input{width:62px;font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px}
+dialog{border:0;border-radius:16px;padding:22px;width:min(720px,calc(100% - 24px));color:inherit}dialog::backdrop{background:#14212b99}.labhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}#labtext{font-size:18px;font-weight:650}#labn{color:var(--mute);font-variant-numeric:tabular-nums}
+#field{position:relative;height:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:manipulation;display:block!important}#field .target{position:absolute;white-space:nowrap;user-select:none;cursor:pointer}.words{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:40px}.words button{background:none;border:0;color:inherit;font-size:24px;font-weight:650}
+.result{position:absolute;inset:0;background:#fff;color:var(--ink);padding:36px;display:grid;gap:14px;align-content:center;font:15px/1.5 "Segoe UI",system-ui,sans-serif}.result p{margin:0;font-size:19px;font-weight:650}.result .bar{height:12px}
+@media(max-width:600px){.sides{grid-template-columns:1fr}}
+</style>
+<style id="pagecss">
+.page{display:grid;grid-template-columns:repeat(6,1fr);background:var(--bg);color:var(--fg);font-family:var(--pfont);font-size:16px;line-height:1.6;padding-bottom:0}
+.page .block{grid-column:span var(--span,6);padding:20px 48px;min-width:0}.page .block h2,.page .block h3,.page .block p{margin:0}
+.page [data-type=menu]{padding:12px 48px;border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}.page .navbar{border:0!important;padding:0}.page .navbar-brand{font-weight:700;font-size:21px;letter-spacing:-.02em;color:inherit}.page .nav-link{color:inherit!important;font-weight:500}
+.page [data-type=baslik]{padding-top:64px;padding-bottom:12px}.page [data-type=baslik] h2{font-size:48px;font-weight:750;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+.page [data-type=metin] p{font-size:18px;max-width:65ch}.page [data-type=metin][style*=center] p{margin-inline:auto}
+.page .btn{display:inline-block;min-height:48px;padding:11px 28px;font-family:inherit;font-weight:650;background:var(--pac);border:1px solid transparent;color:var(--pon)}.page .btn.btn-sm{min-height:0;height:31px;padding:0 14px;font-size:14px;line-height:29px}.page .btn.btn-lg{min-height:56px;font-size:19px;padding:12px 34px}
+#field .btn{display:inline-block;min-height:48px;padding:11px 28px;font-weight:650;background:var(--pac);border:1px solid transparent;color:var(--pon)}#field .btn.btn-sm{min-height:0;height:31px;padding:0 14px;font-size:14px;line-height:29px}
+.page [data-type=buton]{padding-bottom:44px}
+.page [data-type=kart]{padding:14px 10px 24px}.page [data-type=kart]:not([data-type=kart]+[data-type=kart]){padding-left:48px}.page [data-type=kart]:has(+:not([data-type=kart])),.page [data-type=kart]:last-child{padding-right:48px}
+.page .card{height:100%;margin:0;background:var(--soft);color:inherit;border:0}.page .card-body{padding:26px}.page .card-title{font-size:21px;font-weight:700}
+.page .list-group-item{background:transparent;color:inherit;border-color:color-mix(in srgb,var(--fg) 18%,transparent)}.page .groups{display:grid;gap:14px}.page .list-group{margin:0}
+.page .table{margin:0;color:inherit;--bs-table-bg:transparent;--bs-table-color:inherit;border-color:color-mix(in srgb,var(--fg) 25%,transparent)}
+.page .img{background:var(--soft);min-height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden}.page .img img{max-width:100%}
+.page .pie{width:170px;height:170px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:18px}.page .legend{display:inline-block;vertical-align:middle;padding:0;list-style:none;margin:12px 0}
+.page [data-type=alt]{background:var(--alt-bg);color:var(--alt-fg);text-align:center;font-size:14px;margin-top:24px}
+.page .more details{position:relative}.page .more summary{cursor:pointer}.page .more ul{list-style:none;margin:0;padding:8px 14px;background:var(--bg);color:var(--fg);border:1px solid color-mix(in srgb,var(--fg) 20%,transparent);border-radius:8px;position:absolute;right:0;z-index:2;min-width:140px}
+.frame.mobile .page .block{grid-column:1/-1;padding-left:18px;padding-right:18px}.frame.mobile .page [data-type=baslik] h2{font-size:32px}
+@media(max-width:600px){.page .block.block{grid-column:1/-1;padding-left:18px;padding-right:18px}.page [data-type=baslik] h2{font-size:32px}}
 </style></head><body>
 <header><h1>Terazi<small>Niyetini tartan sayfa kurucu</small></h1><span class="sp"></span>
 <div class="seg" role="group" aria-label="Görünüm"><button id="desk" aria-pressed="true">Masaüstü</button><button id="mob" aria-pressed="false">Mobil</button></div>
-<button id="demo">Demoyu oynat</button><button id="undo">Geri al</button><button id="clear">Tuvali temizle</button><button id="export">JSON indir</button></header>
+<button id="demo">Demoyu oynat</button><button id="undo">Geri al</button><button id="clear">Tuvali temizle</button><button id="report">Karar raporu</button><button id="export">Sayfayı indir</button></header>
 <div class="layout">
-<aside><h2>Onaylı kütüphane</h2><div id="pool"></div></aside>
-<div class="work"><main class="stage"><div class="frame" id="frame"><div class="chrome"><i></i><i></i><i></i><span id="count">Boş sayfa</span></div><div id="canvas" aria-label="Tuval"></div></div></main>
+<aside><h2>Onaylı kütüphane</h2><div id="pool"></div><h2 style="margin-top:22px">Yasa ayarları</h2><div id="rules"></div><button id="rulereset">Varsayılana dön</button></aside>
+<div class="work"><main class="stage"><div class="frame" id="frame"><div class="chrome"><i></i><i></i><i></i><span id="count">Boş sayfa</span></div><div id="canvas" class="page" aria-label="Tuval"></div></div></main>
 <div class="dock"><div><div id="objection" role="alert" hidden></div><p id="msg" aria-live="polite">Her niyet önce tartılır, sonra tuvale uygulanır.</p><div id="chips"></div>
 <form id="f"><input id="q" maxlength="300" placeholder="Niyetini yaz: menüye Galeri ekle" autocomplete="off" aria-label="Niyet"><button>Uygula</button></form></div></div></div>
 <aside class="right"><section class="scale" aria-label="UX puanı"><svg viewBox="0 0 200 104" aria-hidden="true"><path d="M100 22V92M76 94h48" class="st"/><g id="beam"><path d="M34 22h132" class="st"/><path d="M34 22 18 56h32zM166 22l-16 34h32z" class="th"/><path d="M16 56a18 12 0 0 0 36 0zM148 56a18 12 0 0 0 36 0z" class="pan"/></g><circle cx="100" cy="22" r="5"/></svg><div><strong id="score">–</strong><span>UX puanı</span></div></section><ul id="laws"></ul><h2>Seçili bileşen</h2><div id="props"></div><h2 style="margin-top:22px">Karar</h2><div id="decision"><p>İlk niyetini yazınca seçim ve olasılıklar burada görünür.</p></div><h2 style="margin-top:22px">Niyet geçmişi</h2><ol id="log"></ol></aside>
 </div>
+<dialog id="lab"><div class="labhead"><span id="labtext"></span><span id="labn"></span><button id="labclose">Kapat</button></div><div id="field" class="field"></div></dialog>
 <script type="module" src="app.js"></script></body></html>

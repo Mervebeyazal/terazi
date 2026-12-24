@@ -1,5 +1,5 @@
 // Değerler yalnızca kullanıcının cümlesinden alınır; hiçbir metin üretilmez.
-import { POOL } from './pool.js';
+import { POOL, TEMALAR } from './pool.js';
 export const COLORS = { 'kırmızı': '#b3261e', 'mavi': '#1d5fbf', 'lacivert': '#14315c', 'yeşil': '#1e6b3a', 'sarı': '#f2c230', 'turuncu': '#c8611a', 'siyah': '#111111', 'beyaz': '#ffffff', 'gri': '#6b6f76', 'kahverengi': '#6b4226', 'pembe': '#c2457a' };
 export const low = (s) => s.toLocaleLowerCase('tr');
 const has = (t, k) => (' ' + t.replace(/[^a-z0-9çğıöşü]+/g, ' ') + ' ').includes(' ' + k);
@@ -50,6 +50,10 @@ export function parse(intent) {
   const ek = intent.match(/(?:menüye|listeye)\s+(.+?)\s+ekle(?:yelim)?$/i) ?? intent.match(/(?:menüye|listeye)\s+(?:madde\s+)?ekle\s*:\s*(.+)$/i);
   if (ek) { out.maddeEkle = ek[1].split(',').map((x) => x.trim()).filter(Boolean); delete out.metin; delete out.maddeler; delete out.veri; }
   if (/grupla/.test(head)) out.gruplama = /kaldır|kapat|çöz/.test(head) ? 'kapalı' : 'açık';
+  if (/(^| )(tema|sayfa)/.test(head)) {
+    const tema = Object.keys(TEMALAR).find((id) => TEMALAR[id].k.some((k) => has(head, k)));
+    if (tema) return { tema };
+  }
   if (out.metin && /açıklama/.test(head) && /kart/.test(head)) { out.aciklama = out.metin; delete out.metin; }
   return out;
 }
@@ -72,6 +76,6 @@ export function localDecide(intent, canvas, enabled) {
   else if (/yukarı|üste taşı|başa al/.test(t)) action = 'yukari';
   else if (/aşağı|alta taşı|sona al/.test(t)) action = 'asagi';
   else if (/göster/.test(t) || (!canvas.length && total && !/(^| )(yap|yaz|yazsın|olsun|değiştir|güncelle)/.test(t))) action = 'ekle';
-  const settings = Object.fromEntries(['renk', 'hizalama', 'boyut', 'kose'].filter((k) => v[k]).map((k) => [k, { [v[k]]: 1 }]));
+  const settings = Object.fromEntries(['tema', 'renk', 'hizalama', 'boyut', 'kose'].filter((k) => v[k]).map((k) => [k, { [v[k]]: 1 }]));
   return { component, action: { [action]: 1 }, settings, engine: 'yerel kural motoru' };
 }

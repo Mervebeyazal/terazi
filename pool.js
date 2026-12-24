@@ -15,9 +15,17 @@ export const ACTIONS = {
   ekle: 'Tuvale yeni bir bileşen ekle', degistir: 'Tuvaldeki bir bileşenin özelliğini değiştir', sil: 'Bir bileşeni kaldır',
   yukari: 'Bir bileşeni yukarı taşı', asagi: 'Bir bileşeni aşağı taşı'
 };
-export const PROPS = { metin: 'Yazı', aciklama: 'Kart açıklaması', maddeler: 'Liste veya menü maddeleri', veri: 'Sayısal veri', renk: 'Yazı ya da buton rengi', zemin: 'Arka plan rengi', hizalama: 'Sol, orta, sağ', kose: 'Köşe biçimi', boyut: 'Boyut', gruplama: 'Gruplama' };
+export const PROPS = { metin: 'Yazı', aciklama: 'Kart açıklaması', maddeler: 'Liste veya menü maddeleri', veri: 'Sayısal veri', renk: 'Yazı ya da buton rengi', zemin: 'Arka plan rengi', hizalama: 'Hizalama', kose: 'Köşe biçimi', boyut: 'Boyut', gruplama: 'Gruplama', tema: 'Sayfa teması' };
 // Karar modelinin seçebileceği ayar değerleri (kapalı liste).
+// Onaylı sayfa temaları.
+export const TEMALAR = {
+  sade:  { ad: 'Sade', k: ['sade', 'minimal', 'kurumsal'], bg: '#ffffff', fg: '#17212b', soft: '#f3f6f7', ac: '#1b4b5a', altBg: '#17212b', altFg: '#dfe6ea', font: '"Segoe UI", system-ui, sans-serif' },
+  sicak: { ad: 'Sıcak', k: ['sıcak', 'samimi'], bg: '#fff8ee', fg: '#3a2417', soft: '#f6e6d0', ac: '#a4501e', altBg: '#3a2417', altFg: '#f6e6d0', font: 'Georgia, "Times New Roman", serif' },
+  gece:  { ad: 'Gece', k: ['gece', 'koyu', 'karanlık'], bg: '#12181f', fg: '#eef2f5', soft: '#1f2a35', ac: '#8cc8ff', altBg: '#0b0f14', altFg: '#c9d4dc', font: '"Segoe UI", system-ui, sans-serif' },
+  canli: { ad: 'Canlı', k: ['canlı', 'enerjik', 'eğlenceli'], bg: '#ffffff', fg: '#1f1a38', soft: '#fff0c2', ac: '#c62a61', altBg: '#1f1a38', altFg: '#fff0c2', font: '"Trebuchet MS", "Segoe UI", sans-serif' }
+};
 export const SETTINGS = {
+  tema: { soru: 'Niyet bütün sayfanın temasını mı değiştiriyor? Hangi tema? Tek bir bileşenden söz ediyorsa YOK seç.', secenek: ['sade', 'sicak', 'gece', 'canli'] },
   renk: { soru: 'Niyet yazı ya da buton için hangi rengi istiyor?', secenek: ['kırmızı', 'mavi', 'lacivert', 'yeşil', 'sarı', 'turuncu', 'siyah', 'beyaz', 'gri', 'kahverengi', 'pembe'] },
   hizalama: { soru: 'Niyet hangi hizalamayı istiyor?', secenek: ['sol', 'orta', 'sağ'] },
   boyut: { soru: 'Niyet hangi boyutu istiyor?', secenek: ['küçük', 'orta', 'büyük'] },
